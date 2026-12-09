@@ -19,7 +19,7 @@
 \ifpdftex\usepackage[utf8]{inputenc}\fi
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[scale=0.85]{geometry}
+\usepackage[scale=0.87]{geometry}
 \setlength{\hintscolumnwidth}{3cm}
 
 \usepackage{csquotes}
@@ -37,10 +37,14 @@
            \setlength{\itemindent}{-1em}\setlength{\itemsep}{\bibitemsep}%
            \setlength{\parsep}{\bibparsep}}}
   {\endlist}{\item}
-\defbibheading{subbibliography}[\bibname]{\needspace{4\baselineskip}\subsection{#1}}
+\defbibheading{subbibliography}[\bibname]{\keepspace{4\baselineskip}\subsection{#1}}
+% \keepspace{len}: new page only if less than len is left. Unlike \needspace it adds no
+% break penalty, which with moderncv's \raggedbottom left large gaps before headings.
+\newcommand{\keepspace}[1]{\par\begingroup\setlength{\dimen0}{#1}%
+  \dimen2=\pagegoal\advance\dimen2 by -\pagetotal
+  \ifdim\dimen0>\dimen2 \newpage\fi\endgroup}
 % \cvsec{icon}{title}: section with a Font Awesome icon, kept with its first entry
-\usepackage{needspace}
-\newcommand{\cvsec}[2]{\needspace{5\baselineskip}\section{\texorpdfstring{\faIcon{#1}\enspace}{}#2}}
+\newcommand{\cvsec}[2]{\keepspace{5\baselineskip}\section{\texorpdfstring{\faIcon{#1}\enspace}{}#2}}
 
 % \cvdrafttrue shows the red [TODO] markers; \cvdraftfalse hides them all.
 \newif\ifcvdraft
@@ -59,6 +63,7 @@
 \makecvtitle
 
 \input{sections/academia/experience}
+\input{sections/academia/stays}
 \input{sections/academia/education}
 \input{sections/academia/service}
 \input{sections/academia/skills}
