@@ -14,6 +14,13 @@
 \renewbibmacro{in:}{}
 \renewcommand*{\mkbibcompletename}[1]{\ifitemannotation{me}{\textbf{#1}}{#1}}
 \renewcommand*{\bibfont}{\paragraphstyle}
+% Larger header headline (class default 7.6pt, smaller than the address line)
+\renewcommand*{\headerpositionstyle}[1]{{\fontsize{12pt}{1em}\bodyfont\scshape\color{awesome} #1}}
+% Role line of each entry: bold accent blue (class default 8pt gray small caps, lost next to the description); location in gray so blue marks only the role
+\renewcommand*{\entrypositionstyle}[1]{{\fontsize{9pt}{1em}\bodyfont\bfseries\color{awesome} #1}}
+\renewcommand*{\entrylocationstyle}[1]{{\fontsize{9pt}{1em}\bodyfontlight\slshape\color{graytext} #1}}
+% \entrymeta: the class's original role style, for subtitle lines that are not roles (service entries)
+\newcommand*{\entrymeta}[1]{{\fontsize{8pt}{1em}\bodyfont\mdseries\scshape\color{graytext} #1}}
 \setlength{\bibitemsep}{1mm}
 \urlstyle{same}
 % Bullet list for free-standing paragraphs (cvitems is meant for inside \cventry)
