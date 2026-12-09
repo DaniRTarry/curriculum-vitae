@@ -5,12 +5,16 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: write
+# One Pages deployment at a time; don't cancel one in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # create the release
     steps:
       - uses: actions/checkout@v4
 
@@ -21,7 +25,7 @@ jobs:
             cv_academia.tex
             cv_industry.tex
 
-      - name: Publish release
+      - name: Publish release (archive of each build)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
@@ -30,3 +34,25 @@ jobs:
           files: |
             cv_academia.pdf
             cv_industry.pdf
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp pages/index.html cv_academia.pdf cv_industry.pdf _site/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

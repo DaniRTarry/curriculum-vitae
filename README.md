@@ -2,7 +2,9 @@
 
 Curriculum vitae of Daniel R. Tarry, PhD Physical Oceanographer and Data Scientist working on Lagrangian platforms at [SOCIB](https://www.socib.es).
 
-📄 **[Download the latest PDFs](../../releases/latest)** (academic and industry versions)
+📄 **Latest CV:** [academic](https://danirtarry.github.io/curriculum-vitae/cv_academia.pdf) · [industry](https://danirtarry.github.io/curriculum-vitae/cv_industry.pdf) (opens in the browser)
+
+Previous versions: [releases](../../releases).
 
 ## Structure
 
@@ -15,6 +17,7 @@ Curriculum vitae of Daniel R. Tarry, PhD Physical Oceanographer and Data Scienti
 │   ├── academia/         # Sections of the academic CV
 │   └── industry/         # Sections of the industry CV
 ├── publications.bib      # Publications (BibTeX, rendered with biblatex/biber)
+├── pages/index.html      # Landing page of the GitHub Pages site
 └── .github/workflows/    # Automatic PDF build
 ```
 
@@ -24,7 +27,7 @@ Requires TeX Live with `latexmk`, LuaLaTeX and `biber`. Run `latexmk` in the rep
 
 ## Automatic builds
 
-Every push to `main` compiles both CVs with GitHub Actions. The resulting PDFs are attached to the [latest release](../../releases/latest).
+Every push to `main` compiles both CVs with GitHub Actions, publishes them on [GitHub Pages](https://danirtarry.github.io/curriculum-vitae/) and attaches them to a new [release](../../releases) as an archive.
 
 ## Contact
 
