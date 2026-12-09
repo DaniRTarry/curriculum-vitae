@@ -1,0 +1,68 @@
+% CV, academic version, with moderncv (classic style, CV blues).
+% Build: latexmk (LuaLaTeX + biber), or LaTeX Workshop in VS Code.
+\documentclass[11pt,a4paper,sans]{moderncv}
+\moderncvstyle{classic}
+\moderncvcolor{blue}
+% Colors of the current CV (cvstyle.sty): bright blue accents, dark blue headings
+\definecolor{color1}{RGB}{0,102,204}
+\definecolor{cvdarkblue}{RGB}{0,51,102}
+\colorlet{firstnamecolor}{color1}
+\colorlet{lastnamecolor}{color1}
+\colorlet{titlecolor}{cvdarkblue}
+\colorlet{sectioncolor}{cvdarkblue}
+\colorlet{subsectioncolor}{cvdarkblue}
+\colorlet{hintstylecolor}{color1}
+\colorlet{bodyrulecolor}{color1}
+% Header icons in black (moderncv default is grey)
+\AtBeginDocument{\colorlet{email}{black}\colorlet{orcid}{black}\colorlet{github}{black}\colorlet{linkedin}{black}}
+\usepackage{iftex}
+\ifpdftex\usepackage[utf8]{inputenc}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scale=0.82]{geometry}
+\setlength{\hintscolumnwidth}{3cm}
+
+\usepackage{csquotes}
+\usepackage[backend=biber,style=authoryear,sorting=ydnt,
+            maxbibnames=99,giveninits=true,uniquename=false,uniquelist=false,
+            dashed=false,doi=true,url=false,isbn=false,eprint=false]{biblatex}
+\addbibresource{publications.bib}
+\DeclareNameAlias{sortname}{family-given}
+\renewbibmacro{in:}{}
+\setlength{\bibitemsep}{0.25em}
+\renewcommand*{\mkbibcompletename}[1]{\ifitemannotation{me}{\textbf{#1}}{#1}}
+% Indent the bibliography to the body column, with hanging lines
+\defbibenvironment{bibliography}
+  {\list{}{\setlength{\leftmargin}{\dimexpr\hintscolumnwidth+\separatorcolumnwidth+1em\relax}%
+           \setlength{\itemindent}{-1em}\setlength{\itemsep}{\bibitemsep}%
+           \setlength{\parsep}{\bibparsep}}}
+  {\endlist}{\item}
+\defbibheading{subbibliography}[\bibname]{\needspace{4\baselineskip}\subsection{#1}}
+% \cvsec{icon}{title}: section with a Font Awesome icon, kept with its first entry
+\usepackage{needspace}
+\newcommand{\cvsec}[2]{\needspace{5\baselineskip}\section{\texorpdfstring{\faIcon{#1}\enspace}{}#2}}
+
+% \cvdrafttrue shows the red [TODO] markers; \cvdraftfalse hides them all.
+\newif\ifcvdraft
+\cvdraftfalse
+\newcommand{\todo}[1]{\ifcvdraft\textcolor{red!75!black}{\,[TODO: #1]}\fi}
+
+\name{Daniel R.}{Tarry}
+\title{Physical Oceanographer}
+\address{Palma, Mallorca}{Spain}
+\email{daniel.r.tarry@gmail.com}
+\social[orcid]{0000-0002-4366-251X}
+\social[github]{DaniRTarry}
+\social[linkedin]{daniel-r-tarry}
+
+\begin{document}
+\makecvtitle
+
+\input{sections/academia/experience}
+\input{sections/academia/education}
+\input{sections/academia/service}
+\input{sections/academia/skills}
+\input{sections/academia/publications}
+\input{sections/academia/conferences}
+\input{sections/academia/cruises}
+\end{document}

@@ -1,0 +1,49 @@
+% CV, industry version, with Awesome-CV. Build: latexmk (LuaLaTeX + biber),
+% or LaTeX Workshop in VS Code.
+% awesome-cv.cls: https://github.com/posquit0/Awesome-CV (LPPL 1.3c).
+\documentclass[11pt,a4paper]{awesome-cv}
+\geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.8cm, footskip=.5cm}
+\colorlet{awesome}{awesome-skyblue}
+\setbool{acvSectionColorHighlight}{true}
+
+\usepackage[backend=biber,style=authoryear,sorting=ydnt,
+            maxbibnames=1,minbibnames=1,giveninits=true,uniquename=false,uniquelist=false,
+            dashed=false,doi=true,url=false,isbn=false,eprint=false]{biblatex}
+\addbibresource{publications.bib}
+\DeclareNameAlias{sortname}{family-given}
+\renewbibmacro{in:}{}
+\renewcommand*{\mkbibcompletename}[1]{\ifitemannotation{me}{\textbf{#1}}{#1}}
+\renewcommand*{\bibfont}{\paragraphstyle}
+\setlength{\bibitemsep}{1mm}
+\urlstyle{same}
+% Bullet list for free-standing paragraphs (cvitems is meant for inside \cventry)
+\newenvironment{cvlist}{\begin{itemize}[leftmargin=2ex, nosep, label=\textbullet]}{\end{itemize}}
+% Keep section titles with their content
+\usepackage{needspace}
+\pretocmd{\cvsection}{\needspace{6\baselineskip}}{}{}
+
+% \cvdrafttrue shows the red [TODO] markers; \cvdraftfalse hides them all.
+\newif\ifcvdraft
+\cvdraftfalse
+\newcommand{\todo}[1]{\ifcvdraft\textcolor{red}{\,[TODO: #1]}\fi}
+
+\name{Daniel R.}{Tarry}
+\position{PhD Physical Oceanographer{\enskip\cdotp\enskip}Data Scientist}
+\address{Palma, Mallorca, Spain}
+\email{daniel.r.tarry@gmail.com}
+\orcid{0000-0002-4366-251X}
+\github{DaniRTarry}
+\linkedin{daniel-r-tarry}
+
+\begin{document}
+\makecvheader[C]
+\makecvfooter{}{Daniel R. Tarry~~~·~~~Curriculum Vitae}{\thepage}
+
+\input{sections/industry/summary}
+\input{sections/industry/skills}
+\input{sections/industry/experience}
+\input{sections/industry/education}
+\input{sections/industry/service}
+\input{sections/industry/field}
+\input{sections/industry/publications}
+\end{document}
