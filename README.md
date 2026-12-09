@@ -4,8 +4,6 @@ Curriculum vitae of Daniel R. Tarry, PhD Physical Oceanographer and Data Scienti
 
 📄 **Latest CV:** [academic](https://danirtarry.github.io/curriculum-vitae/cv_academia.pdf) · [industry](https://danirtarry.github.io/curriculum-vitae/cv_industry.pdf) (opens in the browser)
 
-Previous versions: [releases](../../releases).
-
 ## Structure
 
 ```
@@ -27,7 +25,7 @@ Requires TeX Live with `latexmk`, LuaLaTeX and `biber`. Run `latexmk` in the rep
 
 ## Automatic builds
 
-Every push to `main` compiles both CVs with GitHub Actions, publishes them on [GitHub Pages](https://danirtarry.github.io/curriculum-vitae/) and attaches them to a new [release](../../releases) as an archive.
+Every push to `main` compiles both CVs with GitHub Actions, and publishes them on [GitHub Pages](https://danirtarry.github.io/curriculum-vitae/).
 
 ## Contact
 

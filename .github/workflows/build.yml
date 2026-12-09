@@ -14,7 +14,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write   # create the release
+      contents: read
     steps:
       - uses: actions/checkout@v4
 
@@ -24,16 +24,6 @@ jobs:
           root_file: |
             cv_academia.tex
             cv_industry.tex
-
-      - name: Publish release (archive of each build)
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: build-${{ github.run_number }}
-          name: CV build ${{ github.run_number }}
-          make_latest: true
-          files: |
-            cv_academia.pdf
-            cv_industry.pdf
 
       - name: Assemble site
         run: |

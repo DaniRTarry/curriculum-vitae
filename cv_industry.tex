@@ -21,6 +21,8 @@
 % Keep section titles with their content
 \usepackage{needspace}
 \pretocmd{\cvsection}{\needspace{6\baselineskip}}{}{}
+% More space between entries than inside them (cvitems ends with -4mm)
+\apptocmd{\cventry}{\vspace{4mm}\ignorespaces}{}{}
 
 % \cvdrafttrue shows the red [TODO] markers; \cvdraftfalse hides them all.
 \newif\ifcvdraft
@@ -44,6 +46,5 @@
 \input{sections/industry/experience}
 \input{sections/industry/education}
 \input{sections/industry/service}
-\input{sections/industry/field}
 \input{sections/industry/publications}
 \end{document}
