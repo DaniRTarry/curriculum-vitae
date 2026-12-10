@@ -27,7 +27,7 @@
 % Subsections (Co-author articles, Datasets...): 1em before (class default 1ex)
 \makeatletter
 \RenewDocumentCommand{\subsection}{sm}{%
-  \par\addvspace{1em}%
+  \par\addvspace{1em}\keepspace{4\baselineskip}% never strand a heading at the foot of a page
   \phantomsection{}%
   \addcontentsline{toc}{subsection}{#2}%
   \cvitem[0ex]{}{\strut\subsectionstyle{#2}}%
@@ -64,7 +64,7 @@
            \setlength{\itemindent}{-1em}\setlength{\itemsep}{\bibitemsep}%
            \setlength{\parsep}{\bibparsep}}}
   {\endlist}{\item}
-\defbibheading{subbibliography}[\bibname]{\keepspace{4\baselineskip}\subsection{#1}}
+\defbibheading{subbibliography}[\bibname]{\subsection{#1}}
 % \keepspace{len}: new page only if less than len is left. Unlike \needspace it adds no
 % break penalty, which with moderncv's \raggedbottom left large gaps before headings.
 \newcommand{\keepspace}[1]{\par\begingroup\setlength{\dimen0}{#1}%
