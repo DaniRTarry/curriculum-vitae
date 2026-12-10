@@ -13,7 +13,7 @@
 \DeclareNameAlias{sortname}{family-given}
 \renewbibmacro{in:}{}
 \renewcommand*{\mkbibcompletename}[1]{\ifitemannotation{me}{\textbf{#1}}{#1}}
-\renewcommand*{\bibfont}{\paragraphstyle}
+\renewcommand*{\bibfont}{\paragraphstyle\fontsize{9pt}{11pt}\selectfont}% explicit leading: \paragraphstyle's {1em} gave 9pt here, so wrapped lines touched
 % Larger header headline (class default 7.6pt, smaller than the address line)
 \renewcommand*{\headerpositionstyle}[1]{{\fontsize{12pt}{1em}\bodyfont\scshape\color{awesome} #1}}
 % Role line of each entry: bold accent blue (class default 8pt gray small caps, lost next to the description); location in gray so blue marks only the role
