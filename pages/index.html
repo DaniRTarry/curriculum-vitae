@@ -3,26 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CV – Daniel R. Tarry</title>
+  <title>Daniel R. Tarry – CV</title>
+  <meta name="description" content="PhD physical oceanographer and data scientist at SOCIB. Curriculum vitae (industry and academic versions).">
+  <meta property="og:title" content="Daniel R. Tarry – PhD Physical Oceanographer · Data Scientist">
+  <meta property="og:description" content="Curriculum vitae: industry and academic versions.">
+  <meta property="og:url" content="https://danirtarry.github.io/curriculum-vitae/">
+  <meta property="og:type" content="profile">
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1rem; color: #222; }
-    h1 { color: #0066cc; margin-bottom: 0.2rem; }
-    p.sub { margin-top: 0; color: #555; }
-    a { color: #0066cc; }
-    li { margin: 0.5rem 0; }
+    :root {
+      --navy: #003366; --blue: #0066cc; --ink: #1d2733; --muted: #5b6878;
+      --card: #ffffff; --page: #eef3f8; --line: #dde5ee;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --ink: #e6edf5; --muted: #9fb0c3; --card: #142235; --page: #0b1624; --line: #233650; --blue: #4ea3ff; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--page); }
+    header { position: relative; height: 360px; background: linear-gradient(160deg, #002244 0%, var(--navy) 55%, #004a8f 100%); background-size: cover; background-position: center; overflow: hidden; }
+    main { position: relative; max-width: 34rem; margin: -110px auto 3rem; padding: 0 1rem; }
+    .card { background: var(--card); border-radius: 18px; box-shadow: 0 12px 40px rgba(0, 30, 60, .18); padding: 4.2rem 2rem 2rem; text-align: center; }
+    .avatar { position: absolute; left: 50%; top: -52px; transform: translateX(-50%); width: 104px; height: 104px; border-radius: 50%;
+               background: var(--blue); color: #fff; display: grid; place-items: center; font-size: 2.2rem; font-weight: 600; letter-spacing: .02em;
+               border: 5px solid var(--card); box-shadow: 0 4px 14px rgba(0, 30, 60, .25); }
+    h1 { margin: 0; font-size: 2rem; font-weight: 600; }
+    .title span { white-space: nowrap; }
+    .title { margin: .35rem 0 0; color: var(--blue); font-weight: 600; letter-spacing: .02em; }
+    .place { margin: .2rem 0 0; color: var(--muted); font-size: .95rem; }
+    .bio { margin: 1.3rem 0 1.6rem; color: var(--ink); line-height: 1.55; font-size: .98rem; }
+    .buttons { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.4rem; border-radius: 999px; font-weight: 600; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 60, 120, .25); }
+    .primary { background: var(--blue); color: #fff; }
+    .secondary { border: 2px solid var(--blue); color: var(--blue); }
+    .btn small { font-weight: 400; opacity: .8; }
+    .links { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+    .links a { color: var(--muted); text-decoration: none; font-size: .92rem; padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 999px; }
+    .links a:hover { color: var(--blue); border-color: var(--blue); }
+    footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 1.4rem; }
   </style>
 </head>
 <body>
-  <h1>Daniel R. Tarry</h1>
-  <p class="sub">PhD Physical Oceanographer · Data Scientist</p>
-  <ul>
-    <li><a href="Daniel_R_Tarry_CV.pdf">Curriculum vitae</a></li>
-    <li><a href="Daniel_R_Tarry_CV_Academic.pdf">Curriculum vitae – academic</a></li>
-  </ul>
-  <p>
-    <a href="https://orcid.org/0000-0002-4366-251X">ORCID</a> ·
-    <a href="https://github.com/DaniRTarry">GitHub</a> ·
-    <a href="https://www.linkedin.com/in/daniel-r-tarry/">LinkedIn</a>
-  </p>
+  <header aria-hidden="true" style="background-image: url(header.jpg)"></header>
+  <main>
+    <div class="card">
+      <div class="avatar">DT</div>
+      <h1>Daniel R. Tarry</h1>
+      <p class="title"><span>PhD Physical Oceanographer</span> · <span>Data Scientist</span></p>
+      <p class="place">SOCIB · Palma, Mallorca, Spain</p>
+      <p class="bio">I turn multi-source ocean observations (drifters, gliders, ships, satellites) into reliable data products and scientific results, currently working across the data lifecycle of surface drifters at SOCIB.</p>
+      <div class="buttons">
+        <a class="btn primary" href="Daniel_R_Tarry_CV.pdf">Curriculum vitae <small>PDF</small></a>
+        <a class="btn secondary" href="Daniel_R_Tarry_CV_Academic.pdf">Academic CV <small>PDF</small></a>
+      </div>
+      <div class="links">
+        <a href="https://orcid.org/0000-0002-4366-251X">ORCID</a>
+        <a href="https://github.com/DaniRTarry">GitHub</a>
+        <a href="https://www.linkedin.com/in/daniel-r-tarry/">LinkedIn</a>
+      </div>
+    </div>
+    <footer>Header image: West Florida Shelf, Landsat 9, 3 February 2026. NASA Earth Observatory.</footer>
+  </main>
 </body>
 </html>

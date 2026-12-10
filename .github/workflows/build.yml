@@ -28,7 +28,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp pages/index.html _site/
+          cp -r pages/. _site/
           cp cv_industry.pdf _site/Daniel_R_Tarry_CV.pdf
           cp cv_academia.pdf _site/Daniel_R_Tarry_CV_Academic.pdf
 
