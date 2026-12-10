@@ -24,6 +24,15 @@
 \usepackage{lmodern}
 \usepackage[scale=0.87]{geometry}
 \setlength{\hintscolumnwidth}{3cm}
+% Subsections (Co-author articles, Datasets...): 1em before (class default 1ex)
+\makeatletter
+\RenewDocumentCommand{\subsection}{sm}{%
+  \par\addvspace{1em}%
+  \phantomsection{}%
+  \addcontentsline{toc}{subsection}{#2}%
+  \cvitem[0ex]{}{\strut\subsectionstyle{#2}}%
+  \par\nobreak\addvspace{.5ex}\@afterheading}
+\makeatother
 % cvbullets: compact bullet list inside \cventry descriptions
 \usepackage{enumitem}
 \newenvironment{cvbullets}{\begin{itemize}[leftmargin=1.2em, nosep, label=\textbullet]}{\end{itemize}}
