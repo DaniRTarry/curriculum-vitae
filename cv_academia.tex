@@ -11,22 +11,40 @@
 \colorlet{titlecolor}{cvdarkblue}
 \colorlet{sectioncolor}{cvdarkblue}
 \colorlet{subsectioncolor}{cvdarkblue}
+\AtBeginDocument{\renewcommand*{\subsectionfont}{\large\bfseries\upshape}}% bold subsections (Co-author articles, Datasets...)
 \colorlet{hintstylecolor}{color1}
 \colorlet{bodyrulecolor}{color1}
 % Header icons in black (moderncv default is grey)
+% Links (project names, DOIs) in the medium blue, so they read as clickable
+\PassOptionsToPackage{colorlinks=true, urlcolor=black, linkcolor=black, citecolor=black}{hyperref}% moderncv loads hyperref at the end of the preamble; header links stay black, body links turn blue after \makecvtitle
 \AtBeginDocument{\colorlet{email}{black}\colorlet{orcid}{black}\colorlet{github}{black}\colorlet{linkedin}{black}}
 \usepackage{iftex}
 \ifpdftex\usepackage[utf8]{inputenc}\fi
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[scale=0.89]{geometry}
+\usepackage[scale=0.87]{geometry}
 \setlength{\hintscolumnwidth}{3cm}
+% cvbullets: compact bullet list inside \cventry descriptions
+\usepackage{enumitem}
+\newenvironment{cvbullets}{\begin{itemize}[leftmargin=1.2em, nosep, label=\textbullet]}{\end{itemize}}
+% More space after each \cventry (class default .25em) so entries read as separate blocks
+\renewcommand*{\cventry}[7][.75em]{%
+  \cvitem[#1]{#2}{%
+    \raggedright% title line not stretched when it wraps (descriptions stay justified: minipage resets it)
+    {\bfseries#3}%
+    \ifthenelse{\equal{#4}{}}{}{, {\slshape#4}}%
+    \ifthenelse{\equal{#5}{}}{}{, #5}%
+    \ifthenelse{\equal{#6}{}}{}{, #6}%
+    \strut%
+    \ifx&#7&%
+    \else{\newline{}\begin{minipage}[t]{\linewidth}\small#7\end{minipage}}\fi\endgraf}}% end the paragraph inside the group so \raggedright applies (\par not allowed in \cvitem)
 
 \usepackage{csquotes}
 \usepackage[backend=biber,style=authoryear,sorting=ydnt,
             maxbibnames=99,giveninits=true,uniquename=false,uniquelist=false,
             dashed=false,doi=true,url=false,isbn=false,eprint=false]{biblatex}
 \addbibresource{publications.bib}
+\renewcommand*{\bibfont}{\small}% references at 10pt, like the entry descriptions
 \DeclareNameAlias{sortname}{family-given}
 \renewbibmacro{in:}{}
 \setlength{\bibitemsep}{0.25em}
@@ -43,8 +61,9 @@
 \newcommand{\keepspace}[1]{\par\begingroup\setlength{\dimen0}{#1}%
   \dimen2=\pagegoal\advance\dimen2 by -\pagetotal
   \ifdim\dimen0>\dimen2 \newpage\fi\endgroup}
-% \cvsec{icon}{title}: section with a Font Awesome icon, kept with its first entry
-\newcommand{\cvsec}[2]{\keepspace{5\baselineskip}\section{\texorpdfstring{\faIcon{#1}\enspace}{}#2}}
+% \cvsec{icon}{title}: section with a Font Awesome icon, kept with its first entry;
+% 1.5em before it (entries are .75em apart; the class default 2.5ex is barely more)
+\newcommand{\cvsec}[2]{\par\addvspace{1.5em}\keepspace{5\baselineskip}\section{\texorpdfstring{\faIcon{#1}\enspace}{}#2}}
 
 % \cvdrafttrue shows the red [TODO] markers; \cvdraftfalse hides them all.
 \newif\ifcvdraft
@@ -61,6 +80,7 @@
 
 \begin{document}
 \makecvtitle
+\hypersetup{urlcolor=color1}
 
 \input{sections/academia/experience}
 \input{sections/academia/stays}
