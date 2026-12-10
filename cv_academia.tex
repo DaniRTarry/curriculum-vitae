@@ -1,21 +1,21 @@
-% CV, academic version, with moderncv (classic style, CV blues).
+% CV, academic version, with moderncv (classic style, blue and teal).
 % Build: latexmk (LuaLaTeX + biber), or LaTeX Workshop in VS Code.
 \documentclass[11pt,a4paper,sans]{moderncv}
 \moderncvstyle{classic}
 \moderncvcolor{blue}
-% Colors of the current CV (cvstyle.sty): bright blue accents, dark blue headings
-\definecolor{color1}{RGB}{0,102,204}
-\definecolor{cvdarkblue}{RGB}{0,51,102}
+% Colors: blue accents (name, rules, dates, links) and teal headings, after the blue/teal of ocean colour imagery
+\definecolor{color1}{HTML}{0066CC}
+\definecolor{cvheading}{HTML}{0F8B8D}
 \colorlet{firstnamecolor}{color1}
 \colorlet{lastnamecolor}{color1}
-\colorlet{titlecolor}{cvdarkblue}
-\colorlet{sectioncolor}{cvdarkblue}
-\colorlet{subsectioncolor}{cvdarkblue}
+\colorlet{titlecolor}{cvheading}
+\colorlet{sectioncolor}{cvheading}
+\colorlet{subsectioncolor}{cvheading}
 \AtBeginDocument{\renewcommand*{\subsectionfont}{\large\bfseries\upshape}}% bold subsections (Co-author articles, Datasets...)
 \colorlet{hintstylecolor}{color1}
 \colorlet{bodyrulecolor}{color1}
 % Header icons in black (moderncv default is grey)
-% Links (project names, DOIs) in the medium blue, so they read as clickable
+% Links (project names, DOIs) in the accent blue, so they read as clickable
 \PassOptionsToPackage{colorlinks=true, urlcolor=black, linkcolor=black, citecolor=black}{hyperref}% moderncv loads hyperref at the end of the preamble; header links stay black, body links turn blue after \makecvtitle
 \AtBeginDocument{\colorlet{email}{black}\colorlet{orcid}{black}\colorlet{github}{black}\colorlet{linkedin}{black}}
 \usepackage{iftex}
@@ -81,7 +81,7 @@
 
 \name{Daniel R.}{Tarry}
 \title{PhD Physical Oceanographer}
-\address{Palma, Mallorca}{Spain}
+\address{Palma, Mallorca, Spain}{}{}
 \email{daniel.r.tarry@gmail.com}
 \social[orcid]{0000-0002-4366-251X}
 \social[github]{DaniRTarry}
