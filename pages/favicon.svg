@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Document with a breaking wave (favicon, drawn for this page) -->
+  <defs><clipPath id="p"><path d="M19.5 13.5h17l8 8v29a2 2 0 0 1-2 2h-23a2 2 0 0 1-2-2v-35a2 2 0 0 1 2-2z"/></clipPath></defs>
+  <rect width="64" height="64" rx="14" fill="#003366"/>
+  <path d="M18 10h20l12 12v32a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#fff"/>
+  <path d="M38 10v8a4 4 0 0 0 4 4h8" fill="#c9dcef"/>
+  <g clip-path="url(#p)" fill="#003366">
+    <path d="M10 56 L10 47 C15.5 46.6 19.5 43.5 22.8 38.5 C26 33.6 30.5 30.4 35 30.4 C38.6 30.4 41.4 32.6 42.4 36.4 C40.9 35 38.6 34.8 37.1 36 C35 37.7 34.6 41.2 35.8 44.2 C36.7 46.4 38.4 47.9 40.6 48.5 C44.5 48 48.5 48 54 48.5 L54 56 Z"/>
+  </g>
+</svg>
