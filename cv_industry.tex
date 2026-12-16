@@ -10,6 +10,8 @@
             maxbibnames=1,minbibnames=1,giveninits=true,uniquename=false,uniquelist=false,
             dashed=false,doi=true,url=false,isbn=false,eprint=false]{biblatex}
 \addbibresource{publications.bib}
+% Report titles already say "Cruise report": drop the type here (the academic CV keeps it)
+\AtEveryBibitem{\ifentrytype{report}{\clearfield{type}}{}}
 \DeclareNameAlias{sortname}{family-given}
 \renewbibmacro{in:}{}
 \renewcommand*{\mkbibcompletename}[1]{\ifitemannotation{me}{\textbf{#1}}{#1}}
