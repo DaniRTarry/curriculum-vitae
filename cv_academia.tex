@@ -49,10 +49,20 @@
     \else{\newline{}\begin{minipage}[t]{\linewidth}\small#7\end{minipage}}\fi\endgraf}}% end the paragraph inside the group so \raggedright applies (\par not allowed in \cvitem)
 
 \usepackage{csquotes}
-\usepackage[backend=biber,style=authoryear,sorting=ydnt,
+\usepackage[backend=biber,style=authoryear,sorting=ymdnt,date=year,
             maxbibnames=99,giveninits=true,uniquename=false,uniquelist=false,
             dashed=false,doi=true,url=false,isbn=false,eprint=false]{biblatex}
 \addbibresource{publications.bib}
+% ydnt plus month and day (descending) within a year, for entries with a full date
+\DeclareSortingTemplate{ymdnt}{
+  \sort{\field{presort}}
+  \sort[final]{\field{sortkey}}
+  \sort[direction=descending]{\field[strside=left,strwidth=4]{sortyear}\field{year}\literal{9999}}
+  \sort[direction=descending]{\field[padside=left,padwidth=2,padchar=0]{month}\literal{00}}
+  \sort[direction=descending]{\field[padside=left,padwidth=2,padchar=0]{day}\literal{00}}
+  \sort{\field{sortname}\field{author}\field{editor}\field{translator}\field{sorttitle}\field{title}}
+  \sort{\field{sorttitle}\field{title}}
+}
 \renewcommand*{\bibfont}{\small}% references at 10pt, like the entry descriptions
 \DeclareNameAlias{sortname}{family-given}
 \renewbibmacro{in:}{}
